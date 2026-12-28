@@ -1,0 +1,392 @@
+# What can be decided for outlines. The layout is described in the root repository, cds/docs/LAYOUT.md.
+contract = 1
+category = "outline"
+shape = "parts"
+about = "A proven structure for a work: its essence, and its parts in order with role, mode, size and connections."
+
+[[group]]
+id = "essence"
+about = "The three fields every category shares: character, signature and what it must never do."
+
+[[group]]
+id = "structure"
+about = "The telling structural skeleton: aim, progression, flow, and each part's role and mode."
+
+[[group]]
+id = "budget"
+about = "How large the work and each part are, their proportional shares, and how deep the outline nests."
+
+[[group]]
+id = "connections"
+about = "How parts hand off to the next and whether each slot is required, optional or repeatable."
+
+[[field]]
+id = "character"
+group = "essence"
+about = "The few adjectives that fit this outline, strongest first (for example: brisk, problem-first, rhythmic, methodical)."
+type = "list"
+identity = true
+check = "person"
+
+[[field]]
+id = "signature"
+group = "essence"
+about = "The one structural move, turn or proportion by which someone would recognise this outline among a hundred."
+type = "text"
+identity = true
+check = "person"
+source = ["parody", "genre-studies"]
+
+[[field]]
+id = "never"
+group = "essence"
+about = "Structural moves, sequences or habits this outline must never permit."
+type = "list"
+identity = true
+check = "model"
+
+[[field]]
+id = "aim"
+group = "structure"
+about = "What the work is built to achieve for its audience (its shared communicative purpose)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["diataxis", "public-speaking-outlining", "genre-studies"]
+values = [
+  { id = "persuade", about = "move the audience to agree or act" },
+  { id = "explain", about = "build understanding of why or how something works" },
+  { id = "instruct", about = "guide someone step by step to complete a task" },
+  { id = "inform", about = "report facts, events or findings clearly" },
+  { id = "reference", about = "support fast lookup of exact facts" },
+  { id = "showcase", about = "demonstrate a product or work in action" },
+]
+
+[[field]]
+id = "progression"
+group = "structure"
+about = "How the main parts are ordered to carry the work forward (including front-loaded deductive vs. delayed payoff; omit or use topical on random-access outlines)."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["public-speaking-styles", "rst", "nng-inverted-pyramid", "bluf", "imrad"]
+values = [
+  { id = "problem-solution", about = "establish the problem or need, then present the remedy" },
+  { id = "motivated", about = "attention, need, satisfaction, visualization, action" },
+  { id = "answer-first", about = "main conclusion or lead first, then supporting reasons and details (inverted pyramid, BLUF)" },
+  { id = "chronological", about = "ordered in time or step-by-step sequence" },
+  { id = "topical", about = "divided into distinct peer themes under one thesis" },
+  { id = "comparative", about = "weighed side by side across options or before and after" },
+  { id = "causal", about = "from cause to effect, or effect back to cause" },
+  { id = "spatial", about = "arranged by physical, visual or architectural layout" },
+  { id = "imrad", about = "introduction, methods, results, discussion" },
+]
+
+[[field]]
+id = "flow"
+group = "structure"
+about = "How the audience moves through the parts."
+type = "choice"
+open = false
+identity = false
+check = "model"
+source = ["dita", "revealjs", "slidev", "diataxis"]
+values = [
+  { id = "linear", about = "followed in order from start to finish" },
+  { id = "branching", about = "a main spine with optional side or drill-down branches" },
+  { id = "random-access", about = "parts stand alone and may be entered in any order" },
+]
+
+[[field]]
+id = "unit"
+group = "budget"
+about = "The unit in which absolute sizes (size and part-size) are budgeted."
+type = "choice"
+open = true
+identity = false
+check = "code"
+source = ["schema-howto", "bike"]
+values = [
+  { id = "seconds", about = "elapsed runtime in seconds" },
+  { id = "words", about = "word count" },
+  { id = "slides", about = "slide or card count" },
+  { id = "pages", about = "page count" },
+]
+
+[[field]]
+id = "size"
+group = "budget"
+about = "Target total size of the whole work, in the outline's unit."
+type = "range"
+min = 1
+identity = false
+check = "code"
+source = ["schema-howto", "org-effort"]
+
+[[part_field]]
+id = "role"
+group = "structure"
+about = "The structural move or job this part performs in the whole work."
+type = "choice"
+open = true
+identity = true
+check = "model"
+source = ["epub-ssv", "rst", "public-speaking-intro", "genre-studies", "pptagent"]
+values = [
+  { id = "hook", about = "capture attention and state why this matters now" },
+  { id = "context", about = "frame the background, situation or premise" },
+  { id = "claim", about = "state the main thesis, finding or core proposition" },
+  { id = "problem", about = "establish the need, friction or gap" },
+  { id = "solution", about = "present the answer, method or proposal" },
+  { id = "proof", about = "supply evidence, data, case example or demonstration" },
+  { id = "elaboration", about = "unpack steps, details or components" },
+  { id = "counterpoint", about = "address an objection, limitation or concession" },
+  { id = "transition", about = "standalone divider, bridge or preview slot between major sections" },
+  { id = "summary", about = "recap the main takeaways" },
+  { id = "action", about = "close with a concrete next step or call to action" },
+  { id = "reference", about = "hold lookup data, bibliography, credits or appendix" },
+]
+
+[[part_field]]
+id = "mode"
+group = "structure"
+about = "Dominant delivery mode of this part."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["public-speaking-visual-aids", "public-speaking-transitions"]
+values = [
+  { id = "text", about = "prose, cues or title card" },
+  { id = "speech", about = "spoken narration, monologue or voiceover" },
+  { id = "dialogue", about = "conversation, interview or multi-voice exchange" },
+  { id = "demo", about = "live or recorded walkthrough of a thing in use" },
+  { id = "visual", about = "picture, diagram, chart or silent scene carrying the point" },
+  { id = "table", about = "structured comparison, list or reference data" },
+  { id = "break", about = "standalone intentional pause, divider card or musical sting" },
+]
+
+[[part_field]]
+id = "part-size"
+group = "budget"
+about = "Target absolute size of one instance of this chunk, in the outline's unit (linear sub-parts fit inside their parent's part-size; under flow = \"branching\", off-spine drill-downs budget separately)."
+type = "range"
+min = 0
+identity = false
+check = "code"
+source = ["schema-howto", "org-effort", "nng-chunking"]
+
+[[part_field]]
+id = "share"
+group = "budget"
+about = "Proportional share budgeted to this part, pooled across instances for repeatable parts (spine ranges must cover 100% over active parts using 0 lower bound for optional/zero-or-more slots and [0, 0] for off-spine branching drill-downs; linear level = 2+ sub-parts subdivide their parent, leaving room if the parent holds its own lead-in)."
+type = "range"
+unit = "percent"
+min = 0
+max = 100
+identity = true
+check = "code"
+source = ["public-speaking-intro"]
+
+[[part_field]]
+id = "level"
+group = "budget"
+about = "Nesting depth of this part in the outline (omit for top-level spine parts = 1; set 2+ for nested subsections or, under flow = \"branching\", off-spine drill-down stacks whose branch ends omit transition)."
+type = "number"
+unit = "level"
+min = 1
+identity = false
+check = "code"
+source = ["opml", "dita", "org-headlines", "typst-outline", "storm"]
+
+[[part_field]]
+id = "transition"
+group = "connections"
+about = "Inline handoff at the end of this part (omit on the final part, at the end of a branching drill-down, and in random-access outlines); use a separate part with role = \"transition\" or mode = \"break\" when a divider or recap takes its own budgeted slot."
+type = "choice"
+open = true
+identity = false
+check = "model"
+source = ["public-speaking-transitions", "rst"]
+values = [
+  { id = "direct", about = "move straight to the next part without a bridge" },
+  { id = "signpost", about = "mark the shift explicitly with a label, number or cue" },
+  { id = "preview", about = "announce what the coming part or parts will cover" },
+  { id = "recap", about = "summarize what was just covered before moving on" },
+  { id = "contrast", about = "pivot with a turn or comparison" },
+  { id = "pause", about = "leave a beat, breath or section break before continuing" },
+]
+
+[[part_field]]
+id = "presence"
+group = "connections"
+about = "Whether this part is mandatory, skippable or repeatable when building a work."
+type = "choice"
+open = false
+identity = false
+check = "model"
+source = ["relaxng"]
+values = [
+  { id = "required", about = "must appear once in every work using this outline" },
+  { id = "optional", about = "may appear zero or one time; candidate to drop when tight" },
+  { id = "one-or-more", about = "must appear at least once and may repeat for each item, step or proof point" },
+  { id = "zero-or-more", about = "optional and may repeat zero or more times" },
+]
+
+[[source]]
+id = "opml"
+title = "OPML 2.0 Specification"
+url = "https://opml.org/spec2.opml"
+about = "Outlines as ordered trees of <outline> nodes nested to arbitrary depth."
+
+[[source]]
+id = "dita"
+title = "OASIS DITA 1.3 Specification: <map>"
+url = "https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/langRef/base/map.html"
+about = "Map hierarchies (parent/child), ordered sequences vs. family relationships, and <topicref> organization."
+
+[[source]]
+id = "epub-ssv"
+title = "EPUB 3 Structural Semantics Vocabulary 1.1 (W3C)"
+url = "https://www.w3.org/TR/epub-ssv-11/"
+about = "Structural roles for document partitions and sections: introduction, abstract, conclusion, appendix, bibliography, credits."
+
+[[source]]
+id = "schema-howto"
+title = "Schema.org: HowTo"
+url = "https://schema.org/HowTo"
+about = "Ordered sections and steps with explicit time budgets (performTime, totalTime)."
+
+[[source]]
+id = "rst"
+title = "Rhetorical Structure Theory: Relation Definitions"
+url = "https://www.sfu.ca/rst/01intro/definitions.html"
+about = "Functional relations between spans: solutionhood, evidence, background, elaboration, concession, antithesis, motivation, preparation, summary, contrast."
+
+[[source]]
+id = "public-speaking-styles"
+title = "The Public Speaking Project, 8.3: Organizational Styles"
+url = "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Public_Speaking_(The_Public_Speaking_Project)/08%3A_Organizing_and_Outlining/8.03%3A_Organizational_Styles"
+about = "Chronological, topical, spatial, comparative, problem-solution and causal progression patterns."
+
+[[source]]
+id = "public-speaking-transitions"
+title = "The Public Speaking Project, 8.4: Connecting Your Main Points"
+url = "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Public_Speaking_(The_Public_Speaking_Project)/08%3A_Organizing_and_Outlining/8.04%3A_Connecting_Your_Main_Points"
+about = "Signposts, transitional statements, internal previews, internal summaries and pauses between parts."
+
+[[source]]
+id = "public-speaking-outlining"
+title = "The Public Speaking Project, 8.5: Outlining Your Speech"
+url = "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Public_Speaking_(The_Public_Speaking_Project)/08%3A_Organizing_and_Outlining/8.05%3A_Outlining_Your_Speech"
+about = "Specific purpose statements and subordination levels (I, A, 1, a)."
+
+[[source]]
+id = "public-speaking-intro"
+title = "The Public Speaking Project, 9: Introductions and Conclusions"
+url = "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Public_Speaking_(The_Public_Speaking_Project)/09%3A_Introductions_and_Conclusions"
+about = "Attention-getters, purpose, structure previews, conclusions, and typical 10-15% time share for introductions."
+
+[[source]]
+id = "public-speaking-visual-aids"
+title = "The Public Speaking Project, 13.3: Types of Visual Aids"
+url = "https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Public_Speaking_(The_Public_Speaking_Project)/13%3A_Visual_Aids/13.03%3A_Types_of_Visual_Aids"
+about = "Categorizes visual aids including objects/props, demonstration, posters/flip charts, audio/video, handouts and slideware (Pecha Kucha, Prezi)."
+
+[[source]]
+id = "diataxis"
+title = "Diátaxis: The map"
+url = "https://diataxis.fr/map/"
+about = "Four distinct user-facing aims (tutorials, how-to guides, explanation, reference) and non-linear entry."
+
+[[source]]
+id = "genre-studies"
+title = "Genre studies (Wikipedia: SFL, ESP, Rhetorical Genre Studies)"
+url = "https://en.wikipedia.org/wiki/Genre_studies"
+about = "Recognises genres as staged, goal-oriented social processes defined by communicative purposes and genre structures."
+
+[[source]]
+id = "parody"
+title = "Parody (Wikipedia)"
+url = "https://en.wikipedia.org/wiki/Parody"
+about = "Satirical or ironic imitation of a recognizable work's or genre's characteristic style and conventions."
+
+[[source]]
+id = "nng-inverted-pyramid"
+title = "Inverted Pyramid: Writing for Comprehension (NN/g)"
+url = "https://www.nngroup.com/articles/inverted-pyramid/"
+about = "Front-loading conclusions before supporting details vs. traditional bottom-up build."
+
+[[source]]
+id = "nng-chunking"
+title = "How Chunking Helps Content Processing (NN/g)"
+url = "https://www.nngroup.com/articles/chunking/"
+about = "Dividing prose and multimedia into distinct, appropriately sized units for scanning and recall."
+
+[[source]]
+id = "bluf"
+title = "BLUF (communication) (Wikipedia)"
+url = "https://en.wikipedia.org/wiki/BLUF_(communication)"
+about = "Deductive bottom-line-up-front structure contrasted with inductive delayed conclusions."
+
+[[source]]
+id = "relaxng"
+title = "RELAX NG Tutorial (OASIS)"
+url = "https://relaxng.org/tutorial-20011203.html"
+about = "Slot cardinality patterns: required, optional, oneOrMore and zeroOrMore."
+
+[[source]]
+id = "org-headlines"
+title = "The Org Manual: Headlines"
+url = "https://orgmode.org/manual/Headlines.html"
+about = "Outline tree hierarchy by heading level."
+
+[[source]]
+id = "org-effort"
+title = "The Org Manual: Effort Estimates"
+url = "https://orgmode.org/manual/Effort-Estimates.html"
+about = "Per-entry EFFORT duration budgets and Column View planning."
+
+[[source]]
+id = "revealjs"
+title = "reveal.js: Markup"
+url = "https://revealjs.com/markup/"
+about = "Two-axis presentation structure: main horizontal sequence with vertical drill-down branches."
+
+[[source]]
+id = "bike"
+title = "Bike Outliner"
+url = "https://www.hogbaysoftware.com/bike/"
+about = "Typed block rows (headings, ordered lists, task lists) with live status-bar word counts."
+
+[[source]]
+id = "typst-outline"
+title = "Typst Documentation: Outline"
+url = "https://typst.app/docs/reference/model/outline/"
+about = "Outline depth hierarchy and section structure."
+
+[[source]]
+id = "slidev"
+title = "Slidev Syntax Guide"
+url = "https://sli.dev/guide/syntax"
+about = "Markdown slide separators and 2D nested slide grids (MIT)."
+
+[[source]]
+id = "storm"
+title = "Stanford STORM"
+url = "https://github.com/stanford-oval/storm"
+about = "Pre-writing generation using a hierarchical outline before article drafting (MIT)."
+
+[[source]]
+id = "pptagent"
+title = "PPTAgent"
+url = "https://github.com/icip-cas/PPTAgent"
+about = "Extracts slide-level functional types and content schemas to draft deck outlines (MIT)."
+
+[[source]]
+id = "imrad"
+title = "IMRAD (Wikipedia)"
+url = "https://en.wikipedia.org/wiki/IMRAD"
+about = "Standard scientific article progression organizing original research into Introduction, Methods, Results and Discussion."
