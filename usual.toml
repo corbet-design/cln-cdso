@@ -1,0 +1,8 @@
+# What counts when no entry, no style and no word sets a field. An entry changes any of it.
+contract = 1
+
+[outline]
+aim = "explain"
+progression = "answer-first"
+flow = "linear"
+unit = "words"

@@ -2,7 +2,7 @@
 
 ## 1. What `cdso` decides, and its border
 
-An outline in `cdso` is a **proven, reusable structure** for a work: its structural character, what the work aims to do, how its argument moves, and its parts in order with each part's role, mode, budget and handoff. It serves outline engines and generators that build multi-part works (audio, blog, decks, film, keynotes, longform, print, reports, demos).
+An outline in `cdso` is a **proven, reusable structure** for a work: its structural character, what the work aims to do, how its argument moves, and its parts in order with each part's role, mode, budget and handoff. It serves `cgso` (the shared outline engine) and generators that build multi-part works (`cgsa`, `cgsb`, `cgsd`, `cgsf`, `cgsk`, `cgsl`, `cgsp`, `cgsr`, `cgsu`).
 
 Its border with neighbours:
 - **Stories (`cdss`)** hold what is told (characters, conflict, turning points). One story can fit several outlines; one outline carries many stories.
@@ -10,7 +10,7 @@ Its border with neighbours:
 - **Keynotes (`cdsk`)** coordinate a live performance on a timeline (`cast`, `speaker-place`, `framing`, `visual-channel`, `advance`).
 - **Decks (`cdsd`), pages (`cdsp`) and web (`cdsw`)** own visual layout (`cdsd` also owns slide `delivery`, single-slide density and `max-text-run`). Consecutive same-mode limits in non-deck outlines belong in `never` or `words.md`.
 - **Tone (`cdst`)** owns wording, `grammatical-voice` and address.
-- **Generators** plan one specific production with real topics, briefs, generator orders and estimated cost.
+- **Generators (`cgso`)** plan one specific production with real topics, briefs, generator orders and estimated cost.
 
 ## 2. Where recognition lives, and the five fields to start with
 
@@ -55,7 +55,7 @@ When blending two or three outlines (`from` in `entry.toml`), treat the mix as a
 
 ## 7. Sample (invented)
 
-Keep `entries/` and `shared/` for reviewed entries only. Shown below is an invented `entry.toml` named `sample`:
+Keep `entries/` and `shared/` for the project owner's real names. Shown below is an invented `entry.toml` named `sample`:
 
 ```toml
 contract = 1
@@ -114,8 +114,8 @@ This form adopts existing open standards, discourse schemas, outliner formats, a
 | [W3C EPUB SSV 1.1](https://www.w3.org/TR/epub-ssv-11/), [RST](https://www.sfu.ca/rst/01intro/definitions.html), [PPTAgent](https://github.com/icip-cas/PPTAgent) | Functional part `role`s (`summary`, `context`, `proof`, `counterpoint`, `reference`) | Collapses RST's 32 academic relations and EPUB's print divisions into 12 plain-English roles |
 | [OPML 2.0](https://opml.org/spec2.opml), [OASIS DITA 1.3 `<map>`](https://docs.oasis-open.org/dita/dita/v1.3/os/part2-tech-content/langRef/base/map.html), [STORM](https://github.com/stanford-oval/storm), [Org Headlines](https://orgmode.org/manual/Headlines.html), [Typst Outline](https://typst.app/docs/reference/model/outline/) | Tree `level`s, ordered vs. unordered `flow` (`sequence` vs. `family`), outline-first drafting | Flat `[[part]]` + `level` because `LAYOUT.md` forbids nested `[[part]]` arrays; plain `flow` instead of DITA `sequence`/`family` tags |
 | [reveal.js](https://revealjs.com/markup/), [Slidev](https://sli.dev/guide/syntax), [Diátaxis](https://diataxis.fr/map/) | Two-axis `branching` `flow`, non-linear `random-access`, separated user `aim`s | Omits CSS themes, component layouts, and site navigation (`cdsd`, `cdsw`, `cdsj`) |
-| [Schema.org `HowTo`](https://schema.org/HowTo), [Org Effort](https://orgmode.org/manual/Effort-Estimates.html), [Bike](https://www.hogbaysoftware.com/bike/) | Duration/word budgets (`unit`, `size`, `part-size`) | Drops `supply`, `tool`, `estimatedCost` and `TODO` workflow states (per-work spend lives in the generator) |
+| [Schema.org `HowTo`](https://schema.org/HowTo), [Org Effort](https://orgmode.org/manual/Effort-Estimates.html), [Bike](https://www.hogbaysoftware.com/bike/) | Duration/word budgets (`unit`, `size`, `part-size`) | Drops `supply`, `tool`, `estimatedCost` and `TODO` workflow states (per-work spend lives in `cgso`) |
 | [RELAX NG](https://relaxng.org/tutorial-20011203.html) | Slot cardinality (`required`, `optional`, `one-or-more`, `zero-or-more` in `presence`) | Drops XML syntax |
-| [Public Speaking Project 8.3–8.5, 9, 13.3](https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Public_Speaking_(The_Public_Speaking_Project)/08%3A_Organizing_and_Outlining/8.03%3A_Organizational_Styles), [NN/g](https://www.nngroup.com/articles/inverted-pyramid/), [BLUF](https://en.wikipedia.org/wiki/BLUF_(communication)), [IMRAD](https://en.wikipedia.org/wiki/IMRAD) | `progression` patterns (`answer-first` vs. delayed payoff, `imrad`), `transition` cues, `share`, `mode`s | Drops speech topic, thesis, and stage posture (generators / `cdsk`) |
+| [Public Speaking Project 8.3–8.5, 9, 13.3](https://socialsci.libretexts.org/Bookshelves/Communication/Public_Speaking/Public_Speaking_(The_Public_Speaking_Project)/08%3A_Organizing_and_Outlining/8.03%3A_Organizational_Styles), [NN/g](https://www.nngroup.com/articles/inverted-pyramid/), [BLUF](https://en.wikipedia.org/wiki/BLUF_(communication)), [IMRAD](https://en.wikipedia.org/wiki/IMRAD) | `progression` patterns (`answer-first` vs. delayed payoff, `imrad`), `transition` cues, `share`, `mode`s | Drops speech topic, thesis, and stage posture (`cgso` / `cdsk`) |
 | [Genre studies](https://en.wikipedia.org/wiki/Genre_studies), [Parody](https://en.wikipedia.org/wiki/Parody) | Staged goal-oriented structure and recognizable conventions (`signature`, `aim`, `role`) | Adopts `LAYOUT.md` `essence` (`character`, `signature`, `never`) across all categories |
-| [Gamma API](https://developers.gamma.app/guides/generate-api-parameters-explained) and prompting guides ([Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering), [Gemini](https://aistudio.google.com/docs/prompting-strategies), [DAIR.AI](https://www.promptingguide.ai/introduction/tips)) | Purpose, explicit structure, length budgets, positive framing, examples | Leaves single-work `audience` (order / `cdss.audience` / `cdsj.actor`), `textMode`/`cardSplit` (generators), and model syntax (model profiles) out of `cdso` |
+| [Gamma API](https://developers.gamma.app/guides/generate-api-parameters-explained) and prompting guides ([Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices), [OpenAI](https://developers.openai.com/api/docs/guides/prompt-engineering), [Gemini](https://aistudio.google.com/docs/prompting-strategies), [DAIR.AI](https://www.promptingguide.ai/introduction/tips)) | Purpose, explicit structure, length budgets, positive framing, examples | Leaves single-work `audience` (order / `cdss.audience` / `cdsj.actor`), `textMode`/`cardSplit` (`cgso`), and model syntax (`cai`) out of `cdso` |
